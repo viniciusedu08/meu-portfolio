@@ -12,6 +12,18 @@
   white-space: pre;
 }
 
+/* Cursor de digitacao (so aparece enquanto escreve) */
+.caret {
+  color: var(--ink-faint);
+  animation: caretBlink 0.8s step-end infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Cada pagina em um canto diferente */
 .home {
   top: 10%;

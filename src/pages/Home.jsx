@@ -32,8 +32,8 @@ export default function Home() {
 
   return (
     <section className={`section ${styles.hero}`}>
-      {/* Textura de codigo no fundo: o "dev" como detalhe, nao como tema */}
-      <CodeBackdrop variant="home" />
+      {/* Textura de codigo no fundo: se "escreve" uma vez no carregamento */}
+      <CodeBackdrop variant="home" animate />
 
       <motion.div
         className={`container ${styles.inner}`}
