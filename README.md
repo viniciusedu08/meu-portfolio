@@ -6,7 +6,7 @@
 
 ## 🚧 Status do Projeto
 
-![Status](https://img.shields.io/badge/status-concluído-brightgreen)
+[![Site](https://img.shields.io/badge/site-online-brightgreen)](https://vinicius-eduardo-portfolio.vercel.app)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Licença](https://img.shields.io/badge/licença-MIT-blue)
@@ -240,9 +240,9 @@ por arquivos reais (coloque-os em `src/assets/projects/` e importe, ou use uma U
 
 ## 🌐 Link do Site Publicado
 
-🔗 **[Acessar o portfólio online](https://seu-portfolio.vercel.app)**
+🔗 **[vinicius-eduardo-portfolio.vercel.app](https://vinicius-eduardo-portfolio.vercel.app)**
 
-> Substitua o link acima pela URL gerada após o deploy.
+O site está publicado na Vercel e atualiza automaticamente a cada push na branch `main`.
 
 ---
 
