@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Direção F — minimal claro, dev na textura */
+  --bg: #ffffff;
+  --bg-2: #fafafa;
+  --ink: #111827;
+  --ink-soft: #4b5563;
+  --ink-faint: #9ca3af;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --ghost: #eef0f2;        /* textura de código no fundo (quase invisível) */
+  --accent: #c9533a;        /* quente, usado com muita parcimônia */
+  --accent-ink: #a33d27;
+  --ok: #22c55e;            /* "disponível para projetos" */
+  --danger: #dc2626;
+
+  /* Aliases de compatibilidade (secoes internas) */
+  --paper: var(--bg);
+  --card: var(--bg-2);
+  --accent-wash: #f7ede9;   /* lavado quente do acento */
+
+  /* Tipografia */
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout */
+  --max-width: 1080px;
+  --measure: 62ch;
+  --header-h: 72px;
+
+  /* Cor de fundo da navbar quando rolada (depende do tema) */
+  --header-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Tema escuro: redefine as mesmas variaveis, nada mais precisa mudar */
+[data-theme='dark'] {
+  --bg: #0d1117;
+  --bg-2: #161b22;
+  --ink: #e6edf3;
+  --ink-soft: #9ba7b4;
+  --ink-faint: #6b7684;
+  --line: #262c36;
+  --line-strong: #3a414c;
+  --ghost: #171d26;        /* textura de codigo quase invisivel no escuro */
+  --accent: #ff7a5c;        /* acento quente, levemente mais claro p/ contraste */
+  --accent-ink: #ffa48c;
+  --ok: #3fb950;
+  --danger: #f85149;
+
+  --paper: var(--bg);
+  --card: var(--bg-2);
+  --accent-wash: #2a1d18;   /* lavado quente do acento no escuro */
+
+  --header-bg: rgba(13, 17, 23, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-body);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Utilitarios */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 72px;
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* O container de conteudo fica acima da textura de codigo do fundo */
+.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cabecalho de secao: barra de tinta + indice mono + titulo */
+.section-head {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 56px;
+}
+
+.section-head::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--ink);
+}
+
+.section-head .idx {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  font-weight: 800;
+}
+
+.section-head .lede {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  max-width: var(--measure);
+  margin-top: 14px;
+}
+
+/* Botoes */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.btn svg {
+  transition: transform 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+  background: var(--bg-2);
+}
+
+/* Selo "disponivel para projetos" */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.status .pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.status .pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--ok);
+  animation: ping 1.8s ease-out infinite;
+}
+
+@keyframes ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Acessibilidade */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 72px 0 52px;
+  }
+}
