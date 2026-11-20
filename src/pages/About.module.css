@@ -1,0 +1,140 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.bio p {
+  color: var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.75;
+  max-width: 60ch;
+  margin-bottom: 20px;
+}
+
+.bio p:first-child {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.interests {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.interests h3 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.tag {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.tag::before {
+  content: '#';
+  color: var(--accent);
+  margin-right: 1px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.block h3 {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Habilidades como lista de linha, nao caixinhas */
+.skills {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  font-size: 0.98rem;
+  border-bottom: 1px dotted var(--line);
+}
+
+.skill::before {
+  content: '→';
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eduItem {
+  display: flex;
+  gap: 14px;
+}
+
+.eduIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  background: var(--accent-wash);
+  font-size: 1.05rem;
+}
+
+.eduItem div {
+  display: flex;
+  flex-direction: column;
+}
+
+.eduItem strong {
+  font-weight: 600;
+}
+
+.eduSchool {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.eduPeriod {
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
