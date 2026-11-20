@@ -1,0 +1,61 @@
+/* Textura de codigo no fundo: quase invisivel, nunca interativa */
+.code {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 2vw, 1.3rem);
+  line-height: 2;
+  color: var(--ghost);
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  white-space: pre;
+}
+
+/* Cada pagina em um canto diferente */
+.home {
+  top: 10%;
+  right: -2%;
+}
+
+.about {
+  bottom: 6%;
+  left: -1%;
+}
+
+.projects {
+  top: 14%;
+  right: -3%;
+  text-align: right;
+}
+
+.experience {
+  bottom: 8%;
+  right: -2%;
+}
+
+.contact {
+  top: 12%;
+  left: -2%;
+}
+
+.notFound {
+  bottom: 10%;
+  right: 4%;
+}
+
+@media (max-width: 720px) {
+  .code {
+    opacity: 0.55;
+    font-size: 0.8rem;
+  }
+
+  /* No mobile, joga tudo para um canto discreto para nao atrapalhar */
+  .home, .about, .projects, .experience, .contact, .notFound {
+    top: auto;
+    bottom: 3%;
+    left: auto;
+    right: -12%;
+    text-align: left;
+  }
+}
